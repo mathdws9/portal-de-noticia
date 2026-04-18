@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NovaTechNews Esportes — Cobertura completa da Copa do Mundo 2026: sedes, seleções, jogadores e muito mais."/>
+  <title>Copa do Mundo 2026 — NovaTechNews Esportes</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    body { font-family: 'Source Sans 3', sans-serif; }
+    h1,h2,h3,.logo { font-family: 'Playfair Display', serif; }
+
+    /* Card hover lift + image zoom */
+    .card-hover { transition: transform 0.28s ease, box-shadow 0.28s ease; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(0,0,0,0.13); }
+    .card-img-wrap { overflow: hidden; }
+    .card-img-wrap img { transition: transform 0.4s ease; }
+    .card-hover:hover .card-img-wrap img { transform: scale(1.05); }
+
+    /* Navbar underline */
+    .nav-link { position: relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:#2563eb; transition: width 0.28s ease; }
+    .nav-link:hover::after, .nav-link.active::after { width:100%; }
+    .nav-link.active { color:#1d4ed8; }
+
+    .badge { font-family: 'Source Sans 3', sans-serif; letter-spacing: 0.07em; }
+
+    /* Responsive video */
+    .video-wrapper { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:0.75rem; }
+    .video-wrapper iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+    .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="logo text-2xl font-black text-blue-700 tracking-tight" aria-label="NovaTechNews — Página Inicial">
+          NovaTech<span class="text-gray-800">News</span>
+        </a>
+        <nav class="hidden md:flex items-center space-x-8" aria-label="Navegação principal">
+          <a href="index.html"       class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Início</a>
+          <a href="tecnologia.html"  class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Tecnologia</a>
+          <a href="esportes.html"    class="nav-link active font-semibold text-sm uppercase tracking-wide">Esportes</a>
+          <a href="noticia.html"     class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Artigo</a>
+        </nav>
+        <time id="currentDate" class="hidden md:block text-xs text-gray-400 font-medium"></time>
+        <button id="menuBtn" class="md:hidden p-2 rounded-md text-gray-600 hover:text-blue-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pb-4 pt-2 space-y-1" role="navigation" aria-label="Navegação mobile">
+      <a href="index.html"      class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Início</a>
+      <a href="tecnologia.html" class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Tecnologia</a>
+      <a href="esportes.html"   class="block py-2 px-3 rounded-lg text-blue-700 bg-blue-50 font-semibold text-sm uppercase tracking-wide">Esportes</a>
+      <a href="noticia.html"    class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Artigo</a>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       PAGE HEADER — Esportes / Copa 2026
+       Green gradient matching the sports theme
+  ════════════════════════════════ -->
+  <div class="bg-gradient-to-r from-green-900 to-green-700 text-white py-12 relative overflow-hidden">
+    <!-- Decorative emoji watermarks -->
+    <div class="absolute inset-0 pointer-events-none select-none opacity-10" aria-hidden="true">
+      <span class="absolute top-3 right-12 text-9xl">⚽</span>
+      <span class="absolute bottom-3 left-16 text-7xl">🏆</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-green-300 text-sm mb-4" aria-label="Breadcrumb">
+        <a href="index.html" class="hover:text-white transition-colors">Início</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-white font-semibold" aria-current="page">Esportes</span>
+      </nav>
+      <h1 class="text-4xl md:text-5xl font-black mb-3">Copa do Mundo 2026 ⚽</h1>
+      <p class="text-green-200 text-lg max-w-xl">Tudo sobre o maior evento esportivo do planeta: sedes, seleções, jogadores e muito mais.</p>
+      <!-- Quick stats bar -->
+      <div class="flex flex-wrap gap-8 mt-7" aria-label="Estatísticas da Copa 2026">
+        <div class="text-center">
+          <div class="text-3xl font-black text-yellow-400">48</div>
+          <div class="text-green-300 text-xs uppercase tracking-wide mt-0.5">Seleções</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-black text-yellow-400">3</div>
+          <div class="text-green-300 text-xs uppercase tracking-wide mt-0.5">Países-sede</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-black text-yellow-400">16</div>
+          <div class="text-green-300 text-xs uppercase tracking-wide mt-0.5">Cidades</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-black text-yellow-400">104</div>
+          <div class="text-green-300 text-xs uppercase tracking-wide mt-0.5">Jogos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════ -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Featured article: horizontal layout -->
+    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 mb-12 flex flex-col md:flex-row card-hover" aria-label="Artigo em destaque">
+      <a href="noticia.html" class="card-img-wrap md:w-2/5 shrink-0 block">
+        <img
+          src="https://images.unsplash.com/photo-1564865878688-9a244444042a?w=800&q=80"
+          alt="Estádio moderno completamente lotado durante grande partida de futebol"
+          class="w-full h-64 md:h-full object-cover"
+          loading="eager"
+        />
+      </a>
+      <div class="p-6 md:p-8 flex flex-col justify-center">
+        <span class="badge bg-green-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-4 inline-block self-start">✦ Especial Copa 2026</span>
+        <h2 class="text-2xl md:text-3xl font-black text-gray-900 leading-tight mb-3">
+          <a href="noticia.html" class="hover:text-green-700 transition-colors">EUA, México e Canadá: A Copa Mais Grandiosa da História do Futebol</a>
+        </h2>
+        <p class="text-gray-600 mb-4 leading-relaxed line-clamp-3">
+          Pela primeira vez na história, três países sediarão o torneio simultaneamente. Com 48 seleções, 16 cidades-sede e capacidade para mais de 5 milhões de torcedores, a Copa de 2026 promete superar todos os recordes do futebol mundial.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 text-sm text-gray-400 mb-5">
+          <span>Por <strong class="text-gray-600">Redação NovaTech</strong></span>
+          <span aria-hidden="true">•</span>
+          <time datetime="2025-04-18">18 Abr 2025</time>
+          <span aria-hidden="true">•</span>
+          <span>10 min de leitura</span>
+        </div>
+        <a href="noticia.html" class="self-start inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-lg transition-colors text-sm">
+          Ler matéria completa
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- Two-column layout for articles + sidebar -->
+    <div class="flex flex-col lg:flex-row gap-10">
+
+      <!-- Primary: Articles -->
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between mb-7">
+          <h2 class="text-2xl font-black text-gray-900 border-l-4 border-green-500 pl-3">Notícias da Copa 2026</h2>
+        </div>
+
+        <!-- 2-column grid on tablet, 1 on mobile -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-14">
+
+          <!-- Article 1 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600&q=80"
+                   alt="Jogador de futebol em ação durante partida noturna iluminada"
+                   class="w-full h-48 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-5">
+              <span class="badge bg-green-100 text-green-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Jogadores</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+                <a href="noticia.html" class="hover:text-green-700 transition-colors">Mbappé, Vinicius Jr. e Bellingham: Os Favoritos à Bola de Ouro em 2026</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-2 line-clamp-3">Com Messi e Cristiano Ronaldo encerrando trajetórias internacionais, uma nova geração de craques surge para dominar a Copa do Mundo de 2026 e escrever sua própria história.</p>
+              <div class="flex items-center justify-between mt-4">
+                <time class="text-xs text-gray-400" datetime="2025-04-16">16 Abr 2025</time>
+                <a href="noticia.html" class="text-xs text-green-600 font-semibold hover:text-green-800 transition-colors">Ler mais →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              Torcedores brasileiros com bandeiras celebrando na arquibancada
+              <img src="https://amazonasatual.com.br/wp-content/uploads/2017/10/Torcida-em-jogo-da-Sele%C3%A7%C3%A3o-Brasileira.jpg"
+                   alt="Torcedores brasileiros com bandeiras celebrando na arquibancada"
+                   class="w-full h-48 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-5">
+              <span class="badge bg-yellow-100 text-yellow-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">🇧🇷 Seleção Brasileira</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+                <a href="noticia.html" class="hover:text-green-700 transition-colors">Brasil Busca o Hexa: Análise Completa da Seleção Canarinho para 2026</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-2 line-clamp-3">Após 24 anos sem o título, a CBF aposta em elenco renovado, com Vinicius Jr. como líder e um novo sistema tático para finalmente conquistar a sexta estrela.</p>
+              <div class="flex items-center justify-between mt-4">
+                <time class="text-xs text-gray-400" datetime="2025-04-15">15 Abr 2025</time>
+                <a href="noticia.html" class="text-xs text-green-600 font-semibold hover:text-green-800 transition-colors">Ler mais →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600&q=80"
+                   alt="Skyline de Nova York com o MetLife Stadium ao fundo"
+                   class="w-full h-48 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-5">
+              <span class="badge bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Cidades-Sede</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+                <a href="noticia.html" class="hover:text-green-700 transition-colors">Nova York, L.A. e Cidade do México: Os 16 Estádios da Copa 2026</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-2 line-clamp-3">Conheça os estádios que receberão os jogos do Mundial, incluindo o MetLife Stadium — palco da grande final em East Rutherford, New Jersey.</p>
+              <div class="flex items-center justify-between mt-4">
+                <time class="text-xs text-gray-400" datetime="2025-04-14">14 Abr 2025</time>
+                <a href="noticia.html" class="text-xs text-green-600 font-semibold hover:text-green-800 transition-colors">Ler mais →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80"
+                   alt="Jogadores de futebol em campo durante partida competitiva"
+                   class="w-full h-48 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-5">
+              <span class="badge bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Favoritas</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+                <a href="noticia.html" class="hover:text-green-700 transition-colors">França, Inglaterra ou Espanha? Quem São os Favoritos ao Título em 2026</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-2 line-clamp-3">As casas de apostas e especialistas apontam quais seleções chegam com mais força. Brasil e Argentina também figuram entre os principais candidatos ao troféu.</p>
+              <div class="flex items-center justify-between mt-4">
+                <time class="text-xs text-gray-400" datetime="2025-04-13">13 Abr 2025</time>
+                <a href="noticia.html" class="text-xs text-green-600 font-semibold hover:text-green-800 transition-colors">Ler mais →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 5 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?w=600&q=80"
+                   alt="Taça da Copa do Mundo FIFA com brilho dourado"
+                   class="w-full h-48 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-5">
+              <span class="badge bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">História</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+                <a href="noticia.html" class="hover:text-green-700 transition-colors">Da Primeira Copa em 1930 ao Mundial de 2026: 96 Anos de História</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-2 line-clamp-3">Uma jornada pelos momentos mais marcantes do torneio: dos 13 países no Uruguai à era globalizada com 48 seleções de todos os continentes.</p>
+              <div class="flex items-center justify-between mt-4">
+                <time class="text-xs text-gray-400" datetime="2025-04-12">12 Abr 2025</time>
+                <a href="noticia.html" class="text-xs text-green-600 font-semibold hover:text-green-800 transition-colors">Ler mais →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 6 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=600&q=80"
+                   alt="Pessoa usando smartphone para comprar ingressos online"
+                   class="w-full h-48 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-5">
+              <span class="badge bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Ingressos</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+                <a href="noticia.html" class="hover:text-green-700 transition-colors">FIFA Anuncia Venda de Ingressos para a Copa 2026: Saiba Como Comprar</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-2 line-clamp-3">A FIFA abrirá a venda em fases a partir de maio de 2025. Conheça os preços, categorias disponíveis e como garantir sua presença no maior evento do futebol.</p>
+              <div class="flex items-center justify-between mt-4">
+                <time class="text-xs text-gray-400" datetime="2025-04-11">11 Abr 2025</time>
+                <a href="noticia.html" class="text-xs text-green-600 font-semibold hover:text-green-800 transition-colors">Ler mais →</a>
+              </div>
+            </div>
+          </article>
+        </div><!-- /articles grid -->
+
+        <!-- Embedded YouTube video: World Cup 2026 -->
+        <div class="bg-gray-900 rounded-2xl overflow-hidden">
+          <div class="p-6 md:p-8">
+            <span class="badge bg-green-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-4 inline-block">▶ Vídeo Destaque</span>
+            <h2 class="text-xl md:text-2xl font-black text-white mb-2">Copa do Mundo 2026: Tudo que Você Precisa Saber</h2>
+            <p class="text-gray-400 text-sm mb-5">Conheça as sedes, seleções classificadas, favoritos ao título e tudo sobre o maior evento esportivo do planeta.</p>
+            <div class="video-wrapper max-w-3xl mx-auto">
+              <iframe
+                src="https://www.youtube.com/embed/93fQGFj2nfg"
+                title="Copa do Mundo 2026 — Guia Completo sobre Sedes e Seleções"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div><!-- /primary column -->
+
+      <!-- ── Sidebar ── -->
+      <aside class="w-full lg:w-64 shrink-0 space-y-6 mt-2 lg:mt-0" aria-label="Informações sobre a Copa 2026">
+
+        <!-- Host Countries -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+          <h3 class="font-black text-gray-900 text-base border-b border-gray-100 pb-3 mb-4">🌎 Países-Sede</h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl" aria-label="Bandeira dos Estados Unidos" role="img">🇺🇸</span>
+              <div>
+                <p class="font-bold text-sm text-gray-900">Estados Unidos</p>
+                <p class="text-xs text-gray-500">11 cidades · 78 jogos</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-2xl" aria-label="Bandeira do México" role="img">🇲🇽</span>
+              <div>
+                <p class="font-bold text-sm text-gray-900">México</p>
+                <p class="text-xs text-gray-500">3 cidades · 13 jogos</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-2xl" aria-label="Bandeira do Canadá" role="img">🇨🇦</span>
+              <div>
+                <p class="font-bold text-sm text-gray-900">Canadá</p>
+                <p class="text-xs text-gray-500">2 cidades · 13 jogos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key dates -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+          <h3 class="font-black text-gray-900 text-base border-b border-gray-100 pb-3 mb-4">📅 Datas-Chave</h3>
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between items-center">
+              <dt class="text-gray-500">Sorteio dos Grupos</dt>
+              <dd class="font-bold text-gray-800">Dez 2025</dd>
+            </div>
+            <div class="flex justify-between items-center">
+              <dt class="text-gray-500">Abertura</dt>
+              <dd class="font-bold text-gray-800">11 Jun 2026</dd>
+            </div>
+            <div class="flex justify-between items-center border-t border-gray-100 pt-3">
+              <dt class="text-gray-500 font-semibold">Grande Final</dt>
+              <dd class="font-black text-green-700">19 Jul 2026</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Teams to watch -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+          <h3 class="font-black text-gray-900 text-base border-b border-gray-100 pb-3 mb-4">🏆 Seleções em Destaque</h3>
+          <ul class="space-y-2.5" aria-label="Lista de seleções favoritas">
+            <li class="flex items-center justify-between">
+              <span class="text-sm text-gray-700">🇧🇷 Brasil</span>
+              <span class="text-xs text-yellow-600 font-semibold bg-yellow-50 px-2 py-0.5 rounded-full">Favorita</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="text-sm text-gray-700">🇫🇷 França</span>
+              <span class="text-xs text-yellow-600 font-semibold bg-yellow-50 px-2 py-0.5 rounded-full">Favorita</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="text-sm text-gray-700">🇦🇷 Argentina</span>
+              <span class="text-xs text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded-full">Defensora</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="text-sm text-gray-700">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</span>
+              <span class="text-xs text-yellow-600 font-semibold bg-yellow-50 px-2 py-0.5 rounded-full">Favorita</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="text-sm text-gray-700">🇪🇸 Espanha</span>
+              <span class="text-xs text-yellow-600 font-semibold bg-yellow-50 px-2 py-0.5 rounded-full">Favorita</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="text-sm text-gray-700">🇵🇹 Portugal</span>
+              <span class="text-xs text-orange-600 font-semibold bg-orange-50 px-2 py-0.5 rounded-full">Candidata</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Newsletter mini -->
+        <div class="bg-green-700 rounded-xl p-5 text-white">
+          <h3 class="font-black text-base mb-1">📬 Alertas Copa 2026</h3>
+          <p class="text-green-200 text-sm mb-3">Receba atualizações exclusivas sobre o Mundial direto no seu e-mail.</p>
+          <label for="sportsEmail" class="sr-only">Seu e-mail</label>
+          <input id="sportsEmail" type="email" placeholder="seu@email.com" autocomplete="email"
+            class="w-full rounded-lg px-3 py-2 text-gray-800 text-sm mb-2 outline-none focus:ring-2 focus:ring-yellow-400"/>
+          <button type="button" class="w-full bg-yellow-400 hover:bg-yellow-300 text-green-900 font-bold text-sm py-2 rounded-lg transition-colors">
+            Assinar
+          </button>
+        </div>
+      </aside><!-- /sidebar -->
+    </div><!-- /flex layout -->
+  </main>
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer class="bg-gray-900 text-gray-300 mt-16" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+        <div class="sm:col-span-2">
+          <div class="logo text-2xl font-black text-white mb-3">NovaTech<span class="text-blue-400">News</span></div>
+          <p class="text-sm text-gray-400 max-w-sm leading-relaxed">O portal de notícias sobre tecnologia, inteligência artificial e esportes mais completo do Brasil.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wide mb-4">Seções</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html"      class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="tecnologia.html" class="hover:text-white transition-colors">Tecnologia &amp; IA</a></li>
+            <li><a href="esportes.html"   class="hover:text-white transition-colors">Copa 2026</a></li>
+            <li><a href="noticia.html"    class="hover:text-white transition-colors">Artigo Completo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wide mb-4">Contato</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="mailto:redacao@novatechnews.com.br" class="hover:text-white transition-colors">📧 redacao@novatechnews.com.br</a></li>
+            <li>📍 São Paulo, SP — Brasil</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
+        <p>© <span id="footerYear"></span> NovaTechNews. Todos os direitos reservados.</p>
+        <p>Desenvolvido com HTML5 + Tailwind CSS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic date
+    (function () {
+      const now = new Date();
+      const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+      const txt = now.toLocaleDateString('pt-BR', opts);
+      const el = document.getElementById('currentDate');
+      if (el) { el.textContent = txt.charAt(0).toUpperCase() + txt.slice(1); el.dateTime = now.toISOString().slice(0,10); }
+      const yr = document.getElementById('footerYear');
+      if (yr) yr.textContent = now.getFullYear();
+    })();
+
+    // Mobile menu
+    const menuBtn    = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  </script>
+</body>
+</html>

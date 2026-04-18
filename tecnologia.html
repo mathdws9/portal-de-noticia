@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NovaTechNews Tecnologia — As últimas notícias sobre Inteligência Artificial, machine learning e inovação digital."/>
+  <title>Tecnologia &amp; IA — NovaTechNews</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    body { font-family: 'Source Sans 3', sans-serif; }
+    h1,h2,h3,.logo { font-family: 'Playfair Display', serif; }
+
+    /* Card hover lift + image zoom */
+    .card-hover { transition: transform 0.28s ease, box-shadow 0.28s ease; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(0,0,0,0.13); }
+    .card-img-wrap { overflow: hidden; }
+    .card-img-wrap img { transition: transform 0.4s ease; }
+    .card-hover:hover .card-img-wrap img { transform: scale(1.05); }
+
+    /* Navbar underline */
+    .nav-link { position: relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:#2563eb; transition: width 0.28s ease; }
+    .nav-link:hover::after, .nav-link.active::after { width:100%; }
+    .nav-link.active { color:#1d4ed8; }
+
+    .badge { font-family: 'Source Sans 3', sans-serif; letter-spacing: 0.07em; }
+
+    /* Responsive video */
+    .video-wrapper { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:0.75rem; }
+    .video-wrapper iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+    .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- ════════════════════════════════
+       HEADER — shared across all pages
+  ════════════════════════════════ -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="logo text-2xl font-black text-blue-700 tracking-tight" aria-label="NovaTechNews — Página Inicial">
+          NovaTech<span class="text-gray-800">News</span>
+        </a>
+        <nav class="hidden md:flex items-center space-x-8" aria-label="Navegação principal">
+          <a href="index.html"       class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Início</a>
+          <a href="tecnologia.html"  class="nav-link active font-semibold text-sm uppercase tracking-wide">Tecnologia</a>
+          <a href="esportes.html"    class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Esportes</a>
+          <a href="noticia.html"     class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Artigo</a>
+        </nav>
+        <time id="currentDate" class="hidden md:block text-xs text-gray-400 font-medium"></time>
+        <button id="menuBtn" class="md:hidden p-2 rounded-md text-gray-600 hover:text-blue-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pb-4 pt-2 space-y-1" role="navigation" aria-label="Navegação mobile">
+      <a href="index.html"      class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Início</a>
+      <a href="tecnologia.html" class="block py-2 px-3 rounded-lg text-blue-700 bg-blue-50 font-semibold text-sm uppercase tracking-wide">Tecnologia</a>
+      <a href="esportes.html"   class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Esportes</a>
+      <a href="noticia.html"    class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Artigo</a>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       PAGE HEADER — Tecnologia section
+  ════════════════════════════════ -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-blue-300 text-sm mb-4" aria-label="Breadcrumb">
+        <a href="index.html" class="hover:text-white transition-colors">Início</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-white font-semibold" aria-current="page">Tecnologia</span>
+      </nav>
+      <h1 class="text-4xl md:text-5xl font-black mb-3">Tecnologia &amp; IA</h1>
+      <p class="text-blue-200 text-lg max-w-xl">As últimas notícias sobre Inteligência Artificial, inovação tecnológica e o futuro digital.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════ -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Featured article: horizontal layout -->
+    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 mb-12 flex flex-col md:flex-row card-hover" aria-label="Artigo principal em destaque">
+      <a href="noticia.html" class="card-img-wrap md:w-2/5 shrink-0 block">
+        <img
+          src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80"
+          alt="Visualização abstrata de uma rede neural de inteligência artificial generativa"
+          class="w-full h-64 md:h-full object-cover"
+          loading="eager"
+        />
+      </a>
+      <div class="p-6 md:p-8 flex flex-col justify-center">
+        <span class="badge bg-blue-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-4 inline-block self-start">✦ Matéria Principal</span>
+        <h2 class="text-2xl md:text-3xl font-black text-gray-900 leading-tight mb-3">
+          <a href="noticia.html" class="hover:text-blue-700 transition-colors">IA Generativa em 2025: O Ano em que as Máquinas Aprenderam a Criar</a>
+        </h2>
+        <p class="text-gray-600 mb-4 leading-relaxed line-clamp-3">
+          Desde textos e imagens até músicas e vídeos, os modelos de IA generativa transformaram radicalmente o que as máquinas são capazes de produzir. Este especial analisa os avanços mais impactantes e aponta para onde essa tecnologia está nos levando.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 text-sm text-gray-400 mb-5">
+          <span>Por <strong class="text-gray-600">Redação NovaTech</strong></span>
+          <span aria-hidden="true">•</span>
+          <time datetime="2025-04-18">18 Abr 2025</time>
+          <span aria-hidden="true">•</span>
+          <span>8 min de leitura</span>
+        </div>
+        <a href="noticia.html" class="self-start inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-lg transition-colors text-sm">
+          Ler matéria completa
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- Section heading -->
+    <div class="flex items-center justify-between mb-7">
+      <h2 class="text-2xl font-black text-gray-900 border-l-4 border-blue-600 pl-3">Todas as Notícias de IA</h2>
+    </div>
+
+    <!-- Article cards grid: 1 col → 2 col → 3 col -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+
+      <!-- Article 1: IA na Saúde -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+        <a href="noticia.html" class="card-img-wrap block">
+          <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&q=80"
+               alt="Profissional de saúde analisando dados médicos em tablet com auxílio de IA"
+               class="w-full h-48 object-cover" loading="lazy"/>
+        </a>
+        <div class="p-5">
+          <span class="badge bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">IA &amp; Saúde</span>
+          <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+            <a href="noticia.html" class="hover:text-blue-700 transition-colors">IA Detecta Alzheimer 10 Anos Antes dos Sintomas em Novo Estudo do MIT</a>
+          </h3>
+          <p class="text-gray-500 text-sm mt-2 line-clamp-3">Modelo de machine learning treinado com dados de ressonância magnética identifica biomarcadores de degeneração neural anos antes dos primeiros sintomas clínicos.</p>
+          <div class="flex items-center justify-between mt-4">
+            <time class="text-xs text-gray-400" datetime="2025-04-15">15 Abr 2025</time>
+            <a href="noticia.html" class="text-xs text-blue-600 font-semibold hover:text-blue-800 transition-colors">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 2: Dev e IA -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+        <a href="noticia.html" class="card-img-wrap block">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80"
+               alt="Tela de monitor mostrando código com autocompletar inteligente ativado"
+               class="w-full h-48 object-cover" loading="lazy"/>
+        </a>
+        <div class="p-5">
+          <span class="badge bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Desenvolvimento</span>
+          <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+            <a href="noticia.html" class="hover:text-blue-700 transition-colors">GitHub Copilot X: IA que Escreve, Revisa e Testa Código de Forma Autônoma</a>
+          </h3>
+          <p class="text-gray-500 text-sm mt-2 line-clamp-3">A Microsoft anunciou a nova versão do assistente de programação, que agora cria suítes de testes unitários, revisa pull requests e sugere refatorações completas sozinha.</p>
+          <div class="flex items-center justify-between mt-4">
+            <time class="text-xs text-gray-400" datetime="2025-04-14">14 Abr 2025</time>
+            <a href="noticia.html" class="text-xs text-blue-600 font-semibold hover:text-blue-800 transition-colors">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 3: Automação -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+        <a href="noticia.html" class="card-img-wrap block">
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=80"
+               alt="Robôs industriais em linha de produção automatizada em fábrica moderna"
+               class="w-full h-48 object-cover" loading="lazy"/>
+        </a>
+        <div class="p-5">
+          <span class="badge bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Automação &amp; Trabalho</span>
+          <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+            <a href="noticia.html" class="hover:text-blue-700 transition-colors">Relatório do FEM: 85 Milhões de Empregos Impactados pela IA até 2030</a>
+          </h3>
+          <p class="text-gray-500 text-sm mt-2 line-clamp-3">O Fórum Econômico Mundial divulgou estudo sobre o impacto da automação inteligente no mercado de trabalho global, apontando quais setores serão mais afetados e quais profissões surgirão.</p>
+          <div class="flex items-center justify-between mt-4">
+            <time class="text-xs text-gray-400" datetime="2025-04-13">13 Abr 2025</time>
+            <a href="noticia.html" class="text-xs text-blue-600 font-semibold hover:text-blue-800 transition-colors">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 4: IA Generativa -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+        <a href="noticia.html" class="card-img-wrap block">
+          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80"
+               alt="Representação de deep learning com camadas de uma rede neural"
+               class="w-full h-48 object-cover" loading="lazy"/>
+        </a>
+        <div class="p-5">
+          <span class="badge bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">IA Generativa</span>
+          <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+            <a href="noticia.html" class="hover:text-blue-700 transition-colors">Sora, DALL-E 4 e Gemini Ultra: A Corrida pelos Modelos Multimodais em 2025</a>
+          </h3>
+          <p class="text-gray-500 text-sm mt-2 line-clamp-3">OpenAI, Google e Anthropic travam acirrada competição para lançar os modelos de IA mais avançados. Comparamos capacidades, limitações e impactos de cada plataforma.</p>
+          <div class="flex items-center justify-between mt-4">
+            <time class="text-xs text-gray-400" datetime="2025-04-12">12 Abr 2025</time>
+            <a href="noticia.html" class="text-xs text-blue-600 font-semibold hover:text-blue-800 transition-colors">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 5: AGI -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+        <a href="noticia.html" class="card-img-wrap block">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80"
+               alt="Circuitos de placa-mãe iluminados representando complexidade computacional"
+               class="w-full h-48 object-cover" loading="lazy"/>
+        </a>
+        <div class="p-5">
+          <span class="badge bg-green-100 text-green-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Futuro da IA</span>
+          <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+            <a href="noticia.html" class="hover:text-blue-700 transition-colors">AGI em 2030? Especialistas Divergem Sobre o Prazo para a Inteligência Geral</a>
+          </h3>
+          <p class="text-gray-500 text-sm mt-2 line-clamp-3">Enquanto Sam Altman acredita que a IA Geral pode ser alcançada nesta década, outros pesquisadores alertam que os obstáculos técnicos e éticos ainda são imensos e subestimados.</p>
+          <div class="flex items-center justify-between mt-4">
+            <time class="text-xs text-gray-400" datetime="2025-04-11">11 Abr 2025</time>
+            <a href="noticia.html" class="text-xs text-blue-600 font-semibold hover:text-blue-800 transition-colors">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 6: IA na Educação -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+        <a href="noticia.html" class="card-img-wrap block">
+          <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80"
+               alt="Estudante usando laptop com interface de tutor inteligente"
+               class="w-full h-48 object-cover" loading="lazy"/>
+        </a>
+        <div class="p-5">
+          <span class="badge bg-yellow-100 text-yellow-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">IA &amp; Educação</span>
+          <h3 class="mt-2 font-bold text-gray-900 text-base leading-snug line-clamp-2">
+            <a href="noticia.html" class="hover:text-blue-700 transition-colors">Khan Academy Lança Tutor de IA Personalizado para 50 Milhões de Alunos</a>
+          </h3>
+          <p class="text-gray-500 text-sm mt-2 line-clamp-3">Khanmigo usa GPT-4 para adaptar ritmo e conteúdo individualmente a cada estudante, prometendo democratizar o acesso à educação de qualidade em escala global.</p>
+          <div class="flex items-center justify-between mt-4">
+            <time class="text-xs text-gray-400" datetime="2025-04-10">10 Abr 2025</time>
+            <a href="noticia.html" class="text-xs text-blue-600 font-semibold hover:text-blue-800 transition-colors">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+    </div><!-- /articles grid -->
+
+    <!-- Embedded YouTube video: AI topic -->
+    <div class="bg-gray-900 rounded-2xl overflow-hidden">
+      <div class="p-6 md:p-8">
+        <span class="badge bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-4 inline-block">▶ Vídeo Destaque</span>
+        <h2 class="text-xl md:text-2xl font-black text-white mb-2">Como a IA Está Mudando a Medicina</h2>
+        <p class="text-gray-400 text-sm mb-5">Um olhar profundo sobre como algoritmos de machine learning ajudam médicos a diagnosticar com mais precisão e velocidade do que nunca.</p>
+        <!-- Responsive 16:9 -->
+        <div class="video-wrapper max-w-3xl mx-auto">
+          <iframe
+            src="https://www.youtube.com/embed/2ePf9rue1Ao"
+            title="Como a Inteligência Artificial Está Transformando a Medicina"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer class="bg-gray-900 text-gray-300 mt-16" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+        <div class="sm:col-span-2">
+          <div class="logo text-2xl font-black text-white mb-3">NovaTech<span class="text-blue-400">News</span></div>
+          <p class="text-sm text-gray-400 max-w-sm leading-relaxed">O portal de notícias sobre tecnologia, inteligência artificial e esportes mais completo do Brasil.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wide mb-4">Seções</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html"      class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="tecnologia.html" class="hover:text-white transition-colors">Tecnologia &amp; IA</a></li>
+            <li><a href="esportes.html"   class="hover:text-white transition-colors">Copa 2026</a></li>
+            <li><a href="noticia.html"    class="hover:text-white transition-colors">Artigo Completo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wide mb-4">Contato</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="mailto:redacao@novatechnews.com.br" class="hover:text-white transition-colors">📧 redacao@novatechnews.com.br</a></li>
+            <li>📍 São Paulo, SP — Brasil</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
+        <p>© <span id="footerYear"></span> NovaTechNews. Todos os direitos reservados.</p>
+        <p>Desenvolvido com HTML5 + Tailwind CSS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic date
+    (function () {
+      const now = new Date();
+      const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+      const txt = now.toLocaleDateString('pt-BR', opts);
+      const el = document.getElementById('currentDate');
+      if (el) { el.textContent = txt.charAt(0).toUpperCase() + txt.slice(1); el.dateTime = now.toISOString().slice(0,10); }
+      const yr = document.getElementById('footerYear');
+      if (yr) yr.textContent = now.getFullYear();
+    })();
+
+    // Mobile menu
+    const menuBtn    = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  </script>
+</body>
+</html>

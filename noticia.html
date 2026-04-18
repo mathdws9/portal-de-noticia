@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="IA Generativa em 2025: O ano em que as máquinas aprenderam a criar. Análise completa dos avanços em inteligência artificial generativa."/>
+  <title>IA Generativa em 2025 — NovaTechNews</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+
+  <style>
+    body { font-family: 'Source Sans 3', sans-serif; }
+    h1,h2,h3,.logo { font-family: 'Playfair Display', serif; }
+
+    /* Card hover */
+    .card-hover { transition: transform 0.28s ease, box-shadow 0.28s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(0,0,0,0.11); }
+    .card-img-wrap { overflow: hidden; }
+    .card-img-wrap img { transition: transform 0.4s ease; }
+    .card-hover:hover .card-img-wrap img { transform: scale(1.05); }
+
+    /* Navbar underline */
+    .nav-link { position: relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:#2563eb; transition: width 0.28s ease; }
+    .nav-link:hover::after, .nav-link.active::after { width:100%; }
+    .nav-link.active { color:#1d4ed8; }
+
+    .badge { font-family: 'Source Sans 3', sans-serif; letter-spacing: 0.07em; }
+
+    /* Responsive video */
+    .video-wrapper { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:0.75rem; }
+    .video-wrapper iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+    /* Article body typography */
+    .article-body p { margin-bottom: 1.6rem; line-height: 1.85; font-size: 1.0625rem; color: #374151; }
+    .article-body h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: #111827; margin: 2.5rem 0 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; }
+    .article-body blockquote { border-left: 4px solid #2563eb; padding-left: 1.25rem; margin: 2.25rem 0; font-style: italic; color: #4b5563; font-size: 1.1rem; line-height: 1.7; }
+    .article-body figure { margin: 2rem 0; }
+    .article-body figcaption { text-align: center; font-size: 0.8125rem; color: #9ca3af; margin-top: 0.5rem; font-style: italic; }
+
+    /* Reading progress bar */
+    #readingBar { position: fixed; top: 0; left: 0; height: 3px; background: #2563eb; z-index: 9999; transition: width 0.1s linear; width: 0%; }
+
+    /* Share buttons */
+    .share-btn { transition: transform 0.2s ease, filter 0.2s ease; }
+    .share-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Reading progress bar (fixed) -->
+  <div id="readingBar" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="logo text-2xl font-black text-blue-700 tracking-tight" aria-label="NovaTechNews — Página Inicial">
+          NovaTech<span class="text-gray-800">News</span>
+        </a>
+        <nav class="hidden md:flex items-center space-x-8" aria-label="Navegação principal">
+          <a href="index.html"       class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Início</a>
+          <a href="tecnologia.html"  class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Tecnologia</a>
+          <a href="esportes.html"    class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Esportes</a>
+          <a href="noticia.html"     class="nav-link active font-semibold text-sm uppercase tracking-wide">Artigo</a>
+        </nav>
+        <time id="currentDate" class="hidden md:block text-xs text-gray-400 font-medium"></time>
+        <button id="menuBtn" class="md:hidden p-2 rounded-md text-gray-600 hover:text-blue-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pb-4 pt-2 space-y-1" role="navigation" aria-label="Navegação mobile">
+      <a href="index.html"      class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Início</a>
+      <a href="tecnologia.html" class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Tecnologia</a>
+      <a href="esportes.html"   class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Esportes</a>
+      <a href="noticia.html"    class="block py-2 px-3 rounded-lg text-blue-700 bg-blue-50 font-semibold text-sm uppercase tracking-wide">Artigo</a>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       MAIN — article + sidebar
+  ════════════════════════════════ -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col lg:flex-row gap-12">
+
+      <!-- ── Article column ── -->
+      <article class="flex-1 max-w-3xl" itemscope itemtype="https://schema.org/NewsArticle">
+
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-sm text-gray-400 mb-5" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-blue-600 transition-colors">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="tecnologia.html" class="hover:text-blue-600 transition-colors">Tecnologia</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-gray-600 truncate">IA Generativa em 2025</span>
+        </nav>
+
+        <!-- Back to home button -->
+        <a href="index.html" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-semibold text-sm mb-6 transition-colors group" aria-label="Voltar para a página inicial">
+          <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Voltar para o Início
+        </a>
+
+        <!-- Category badges -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="badge bg-blue-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm">IA Generativa</span>
+          <span class="badge bg-gray-100 text-gray-600 text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-sm">Tecnologia</span>
+          <span class="badge bg-gray-100 text-gray-600 text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-sm">Especial 2025</span>
+        </div>
+
+        <!-- Article title -->
+        <h1 class="text-3xl md:text-[2.6rem] font-black text-gray-900 leading-tight mb-5" itemprop="headline">
+          IA Generativa em 2025: O Ano em que as Máquinas Aprenderam a Criar
+        </h1>
+
+        <!-- Author + meta -->
+        <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 border-b border-gray-200 pb-5 mb-7">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm" aria-hidden="true">R</div>
+            <span>Por <strong class="text-gray-700" itemprop="author">Redação NovaTech</strong></span>
+          </div>
+          <span aria-hidden="true">•</span>
+          <time itemprop="datePublished" datetime="2025-04-18">18 de Abril de 2025</time>
+          <span aria-hidden="true">•</span>
+          <span>⏱ 8 min de leitura</span>
+          <span aria-hidden="true">•</span>
+          <span>👁 14.3k visualizações</span>
+        </div>
+
+        <!-- Hero image -->
+        <figure class="mb-8">
+          <img
+            src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80"
+            alt="Visualização artística de redes neurais e nós de inteligência artificial interconectados"
+            class="w-full rounded-xl object-cover max-h-[460px]"
+            itemprop="image"
+            loading="eager"
+          />
+          <figcaption>Representação visual de uma rede neural profunda — base da IA generativa. Foto: Unsplash</figcaption>
+        </figure>
+
+        <!-- Article body -->
+        <div class="article-body" itemprop="articleBody">
+          <p>
+            Em 2025, a inteligência artificial deixou definitivamente de ser uma tecnologia do futuro para se tornar uma realidade cotidiana. Dos escritórios às salas de aula, dos hospitais às fábricas, os modelos de IA generativa invadiram todos os aspectos da vida humana com uma velocidade que surpreendeu até os maiores otimistas do setor.
+          </p>
+
+          <blockquote cite="https://openai.com">
+            "Estamos vivendo o equivalente tecnológico da Revolução Industrial, mas comprimido em poucos anos. O impacto será sentido em cada setor da economia." — Sam Altman, CEO da OpenAI
+          </blockquote>
+
+          <h2>O que é IA Generativa e Por que Ela Importa</h2>
+          <p>
+            Diferentemente dos sistemas de IA tradicionais, que apenas analisam e classificam dados existentes, a IA generativa é capaz de <em>criar conteúdo novo</em> — textos, imagens, músicas, vídeos, código de programação e até moléculas químicas. Essa capacidade criativa é alimentada por modelos de linguagem de grande escala (LLMs) treinados com trilhões de parâmetros e vastas quantidades de dados da internet.
+          </p>
+          <p>
+            O GPT-4, o Gemini Ultra do Google, o Claude da Anthropic e o Llama da Meta são alguns dos modelos que definiram o estado da arte em 2025. Juntos, eles processam bilhões de consultas por dia, auxiliando desde redatores e programadores até médicos e advogados na realização de tarefas complexas.
+          </p>
+
+          <h2>IA na Saúde: Salvando Vidas com Algoritmos</h2>
+          <p>
+            Um dos campos mais impactados pela IA generativa em 2025 foi a medicina. Pesquisadores do MIT e da Johns Hopkins University desenvolveram modelos capazes de detectar marcadores de Alzheimer em exames de ressonância magnética com até 10 anos de antecedência em relação ao surgimento dos primeiros sintomas clínicos. A taxa de precisão do sistema supera os 94%, um desempenho que deixa para trás até mesmo equipes de especialistas humanos altamente treinados.
+          </p>
+
+          <!-- Inline image -->
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800&q=80"
+              alt="Médico analisando resultados de exame no tablet com auxílio de sistema de IA para diagnóstico"
+              class="w-full rounded-xl object-cover max-h-72"
+              loading="lazy"
+            />
+            <figcaption>Sistemas de IA auxiliam médicos no diagnóstico por imagem com precisão sem precedentes. Foto: Unsplash</figcaption>
+          </figure>
+
+          <p>
+            Além do diagnóstico, a IA está acelerando a descoberta de novos medicamentos. O sistema AlphaFold 3 da DeepMind conseguiu mapear a estrutura de proteínas com um nível de detalhe sem precedentes, abrindo caminho para tratamentos inovadores contra câncer, Parkinson e doenças autoimunes.
+          </p>
+
+          <h2>A Revolução no Desenvolvimento de Software</h2>
+          <p>
+            Os programadores talvez sejam os profissionais que mais sentiram o impacto da IA generativa em seu dia a dia. O GitHub Copilot X, lançado em sua versão mais avançada em 2025, não apenas sugere linhas de código — ele é capaz de entender a arquitetura completa de um projeto, escrever módulos inteiros, criar testes automatizados e identificar vulnerabilidades de segurança de forma autônoma.
+          </p>
+          <p>
+            Estudos internos da Microsoft indicam que desenvolvedores que usam o Copilot concluem suas tarefas 55% mais rápido do que sem a ferramenta. Para tarefas repetitivas como escrever código de integração com APIs ou criar migrations de banco de dados, a IA consegue gerar soluções funcionais em segundos.
+          </p>
+
+          <h2>Automação, Trabalho e o Debate Social</h2>
+          <p>
+            Nem tudo são flores nessa revolução. O relatório "Future of Jobs 2025" do Fórum Econômico Mundial estima que a IA irá eliminar ou transformar radicalmente cerca de 85 milhões de postos de trabalho ao longo desta década. Setores como contabilidade, atendimento ao cliente, jornalismo e design gráfico estão entre os mais vulneráveis à automação.
+          </p>
+          <p>
+            Por outro lado, o mesmo relatório aponta que a IA também criará aproximadamente 97 milhões de novas funções — especialmente em áreas como engenharia de prompts, curadoria de dados, ética em IA e treinamento de modelos. O desafio está na velocidade de adaptação: a formação de trabalhadores para essas novas funções precisará ocorrer em ritmo muito mais acelerado do que o historicamente visto em transições industriais anteriores.
+          </p>
+
+          <h2>O Que Esperar para o Futuro</h2>
+          <p>
+            Com empresas como OpenAI, Google, Anthropic, Meta e dezenas de startups investindo dezenas de bilhões de dólares ao ano em pesquisa e desenvolvimento, o ritmo de inovação em IA não dá sinais de desaceleração. A próxima fronteira é a chamada <em>IA Agêntica</em> — sistemas que não apenas respondem a comandos, mas que planejam, executam e iteram tarefas complexas de forma autônoma por horas ou dias.
+          </p>
+          <p>
+            Se 2025 foi o ano em que as máquinas aprenderam a criar, 2026 pode muito bem ser o ano em que elas aprenderem a agir — e isso muda tudo.
+          </p>
+        </div><!-- /article-body -->
+
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-2 mt-8 pt-6 border-t border-gray-200">
+          <span class="text-sm text-gray-500 font-semibold mr-1">Tags:</span>
+          <a href="tecnologia.html" class="text-xs bg-gray-100 hover:bg-blue-100 hover:text-blue-700 text-gray-600 px-3 py-1 rounded-full transition-colors">#InteligênciaArtificial</a>
+          <a href="tecnologia.html" class="text-xs bg-gray-100 hover:bg-blue-100 hover:text-blue-700 text-gray-600 px-3 py-1 rounded-full transition-colors">#IAGenerativa</a>
+          <a href="tecnologia.html" class="text-xs bg-gray-100 hover:bg-blue-100 hover:text-blue-700 text-gray-600 px-3 py-1 rounded-full transition-colors">#OpenAI</a>
+          <a href="tecnologia.html" class="text-xs bg-gray-100 hover:bg-blue-100 hover:text-blue-700 text-gray-600 px-3 py-1 rounded-full transition-colors">#FuturoDoTrabalho</a>
+          <a href="tecnologia.html" class="text-xs bg-gray-100 hover:bg-blue-100 hover:text-blue-700 text-gray-600 px-3 py-1 rounded-full transition-colors">#MachineLearning</a>
+        </div>
+
+        <!-- Share buttons -->
+        <div class="mt-6 p-5 bg-gray-50 rounded-xl border border-gray-200">
+          <p class="text-sm font-bold text-gray-700 mb-3">Compartilhar esta matéria:</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#" class="share-btn inline-flex items-center gap-2 bg-[#1DA1F2] text-white text-xs font-bold px-4 py-2 rounded-lg">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 4.557a9.83 9.83 0 01-2.828.775 4.932 4.932 0 002.165-2.724 9.864 9.864 0 01-3.127 1.195 4.916 4.916 0 00-8.384 4.482C7.691 8.094 4.066 6.13 1.64 3.161a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.061a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.937 4.937 0 004.604 3.417 9.868 9.868 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63A9.936 9.936 0 0024 4.557z"/></svg>
+              Twitter
+            </a>
+            <a href="#" class="share-btn inline-flex items-center gap-2 bg-[#1877F2] text-white text-xs font-bold px-4 py-2 rounded-lg">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+            <a href="#" class="share-btn inline-flex items-center gap-2 bg-[#25D366] text-white text-xs font-bold px-4 py-2 rounded-lg">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded YouTube video -->
+        <div class="mt-10 bg-gray-900 rounded-2xl overflow-hidden">
+          <div class="p-6 md:p-8">
+            <span class="badge bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-4 inline-block">▶ Assista Também</span>
+            <h3 class="text-lg md:text-xl font-black text-white mb-1">O Que é IA Generativa? — Explicado</h3>
+            <p class="text-gray-400 text-sm mb-5">Entenda de forma clara e objetiva o que são os modelos generativos e como eles estão transformando a tecnologia.</p>
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/G2fqAlgmoPo"
+                title="O Que é Inteligência Artificial Generativa — Explicação completa"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation buttons (Back + More) -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <a href="index.html" class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Voltar ao Início
+          </a>
+          <a href="tecnologia.html" class="inline-flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-6 py-3 rounded-xl transition-colors">
+            Ver mais em Tecnologia →
+          </a>
+        </div>
+      </article><!-- /article -->
+
+      <!-- ── Sidebar ── -->
+      <aside class="w-full lg:w-72 shrink-0 space-y-6" aria-label="Conteúdo relacionado e navegação">
+
+        <!-- Reading indicator -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <p class="text-blue-700 font-bold text-sm mb-1">📖 Você está lendo</p>
+          <p class="text-gray-700 text-sm font-semibold leading-snug">IA Generativa em 2025: O Ano em que as Máquinas Aprenderam a Criar</p>
+          <div class="mt-3 w-full bg-blue-200 rounded-full h-1.5" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div id="sidebarProgress" class="bg-blue-600 h-1.5 rounded-full transition-all duration-200" style="width:0%"></div>
+          </div>
+          <p id="readTimeLeft" class="text-xs text-blue-500 mt-1">~8 min restantes</p>
+        </div>
+
+        <!-- Related articles -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+          <h3 class="font-black text-gray-900 text-base border-b border-gray-100 pb-3 mb-4">📌 Leia Também</h3>
+          <div class="space-y-4">
+            <a href="tecnologia.html" class="card-hover flex gap-3 group rounded-lg p-1">
+              <div class="card-img-wrap w-16 h-16 shrink-0 rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=120&q=80" alt="Artigo sobre modelos generativos" class="w-full h-full object-cover"/>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-gray-800 group-hover:text-blue-700 transition-colors line-clamp-2 leading-snug">Sora e DALL-E 4: A Corrida pelos Modelos Multimodais</p>
+                <time class="text-xs text-gray-400 mt-1 block" datetime="2025-04-12">12 Abr 2025</time>
+              </div>
+            </a>
+            <a href="tecnologia.html" class="card-hover flex gap-3 group rounded-lg p-1">
+              <div class="card-img-wrap w-16 h-16 shrink-0 rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=120&q=80" alt="Artigo sobre automação e empregos" class="w-full h-full object-cover"/>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-gray-800 group-hover:text-blue-700 transition-colors line-clamp-2 leading-snug">85 Milhões de Empregos: O Relatório que Assustou o Mundo</p>
+                <time class="text-xs text-gray-400 mt-1 block" datetime="2025-04-13">13 Abr 2025</time>
+              </div>
+            </a>
+            <a href="esportes.html" class="card-hover flex gap-3 group rounded-lg p-1">
+              <div class="card-img-wrap w-16 h-16 shrink-0 rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1564865878688-9a244444042a?w=120&q=80" alt="Artigo sobre Copa do Mundo 2026" class="w-full h-full object-cover"/>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-gray-800 group-hover:text-blue-700 transition-colors line-clamp-2 leading-snug">Copa do Mundo 2026: Sedes, Favoritos e Muito Mais</p>
+                <time class="text-xs text-gray-400 mt-1 block" datetime="2025-04-10">10 Abr 2025</time>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic pills -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+          <h3 class="font-black text-gray-900 text-base border-b border-gray-100 pb-3 mb-4">🔎 Explorar Tópicos</h3>
+          <div class="flex flex-wrap gap-2">
+            <a href="tecnologia.html" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold px-3 py-1.5 rounded-full transition-colors">IA na Saúde</a>
+            <a href="tecnologia.html" class="text-xs bg-purple-50 hover:bg-purple-100 text-purple-700 font-semibold px-3 py-1.5 rounded-full transition-colors">Programação</a>
+            <a href="esportes.html"   class="text-xs bg-green-50 hover:bg-green-100 text-green-700 font-semibold px-3 py-1.5 rounded-full transition-colors">Copa 2026</a>
+            <a href="tecnologia.html" class="text-xs bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold px-3 py-1.5 rounded-full transition-colors">Automação</a>
+            <a href="tecnologia.html" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-1.5 rounded-full transition-colors">GPT-4</a>
+            <a href="tecnologia.html" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 font-semibold px-3 py-1.5 rounded-full transition-colors">DeepMind</a>
+          </div>
+        </div>
+
+      </aside><!-- /sidebar -->
+    </div><!-- /flex layout -->
+  </main>
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer class="bg-gray-900 text-gray-300 mt-16" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+        <div class="sm:col-span-2">
+          <div class="logo text-2xl font-black text-white mb-3">NovaTech<span class="text-blue-400">News</span></div>
+          <p class="text-sm text-gray-400 max-w-sm leading-relaxed">O portal de notícias sobre tecnologia, inteligência artificial e esportes mais completo do Brasil.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wide mb-4">Seções</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html"      class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="tecnologia.html" class="hover:text-white transition-colors">Tecnologia &amp; IA</a></li>
+            <li><a href="esportes.html"   class="hover:text-white transition-colors">Copa 2026</a></li>
+            <li><a href="noticia.html"    class="hover:text-white transition-colors">Artigo Completo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wide mb-4">Contato</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="mailto:redacao@novatechnews.com.br" class="hover:text-white transition-colors">📧 redacao@novatechnews.com.br</a></li>
+            <li>📍 São Paulo, SP — Brasil</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
+        <p>© <span id="footerYear"></span> NovaTechNews. Todos os direitos reservados.</p>
+        <p>Desenvolvido com HTML5 + Tailwind CSS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════ -->
+  <script>
+    // ── Dynamic date ─────────────────────────────
+    (function () {
+      const now = new Date();
+      const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+      const txt = now.toLocaleDateString('pt-BR', opts);
+      const el = document.getElementById('currentDate');
+      if (el) { el.textContent = txt.charAt(0).toUpperCase() + txt.slice(1); el.dateTime = now.toISOString().slice(0,10); }
+      const yr = document.getElementById('footerYear');
+      if (yr) yr.textContent = now.getFullYear();
+    })();
+
+    // ── Mobile menu ───────────────────────────────
+    const menuBtn    = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // ── Reading progress bar ──────────────────────
+    // Updates both the fixed top bar (#readingBar) and the sidebar indicator (#sidebarProgress)
+    function updateProgress() {
+      const article     = document.querySelector('article');
+      const bar         = document.getElementById('readingBar');
+      const sideBar     = document.getElementById('sidebarProgress');
+      const timeLeft    = document.getElementById('readTimeLeft');
+      const totalWords  = 750; // approximate article word count
+      const wpm         = 200; // average reading speed
+
+      const articleTop  = article.getBoundingClientRect().top + window.scrollY;
+      const articleH    = article.offsetHeight;
+      const scrolled    = Math.max(0, window.scrollY - articleTop);
+      const pct         = Math.min(100, Math.round((scrolled / (articleH - window.innerHeight)) * 100));
+
+      if (bar)     bar.style.width = pct + '%';
+      if (sideBar) sideBar.style.width = pct + '%';
+      if (timeLeft) {
+        const remaining = Math.ceil(totalWords * ((100 - pct) / 100) / wpm);
+        timeLeft.textContent = remaining > 0 ? `~${remaining} min restantes` : '✓ Leitura concluída!';
+      }
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  </script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NovaTechNews — Portal de notícias sobre Inteligência Artificial e Copa do Mundo 2026."/>
+  <title>NovaTechNews — Tecnologia &amp; Esportes</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── Typography ─────────────────────────────── */
+    body { font-family: 'Source Sans 3', sans-serif; }
+    h1,h2,h3,.logo { font-family: 'Playfair Display', serif; }
+
+    /* ── Hero overlay ───────────────────────────── */
+    .hero-overlay { background: linear-gradient(to right, rgba(10,20,50,0.93) 38%, rgba(10,20,50,0.2)); }
+
+    /* ── Card hover lift ────────────────────────── */
+    .card-hover { transition: transform 0.28s ease, box-shadow 0.28s ease; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(0,0,0,0.13); }
+
+    /* ── Image zoom inside card ─────────────────── */
+    .card-img-wrap { overflow: hidden; }
+    .card-img-wrap img { transition: transform 0.4s ease; }
+    .card-hover:hover .card-img-wrap img { transform: scale(1.05); }
+
+    /* ── Navbar underline animation ─────────────── */
+    .nav-link { position: relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:#2563eb; transition: width 0.28s ease; }
+    .nav-link:hover::after, .nav-link.active::after { width:100%; }
+    .nav-link.active { color: #1d4ed8; }
+
+    /* ── Badge (category chips) ─────────────────── */
+    .badge { font-family: 'Source Sans 3', sans-serif; letter-spacing: 0.07em; }
+
+    /* ── Responsive 16:9 video wrapper ─────────── */
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 0.75rem; }
+    .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* ── Scrolling news ticker ──────────────────── */
+    .ticker-track { display: flex; animation: ticker 34s linear infinite; width: max-content; }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── Text clamping ──────────────────────────── */
+    .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- ════════════════════════════════
+       HEADER — sticky navigation bar
+  ════════════════════════════════ -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo text-2xl font-black text-blue-700 tracking-tight" aria-label="NovaTechNews — Página Inicial">
+          NovaTech<span class="text-gray-800">News</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center space-x-8" aria-label="Navegação principal">
+          <a href="index.html"       class="nav-link active font-semibold text-sm uppercase tracking-wide">Início</a>
+          <a href="tecnologia.html"  class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Tecnologia</a>
+          <a href="esportes.html"    class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Esportes</a>
+          <a href="noticia.html"     class="nav-link text-gray-600 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Artigo</a>
+        </nav>
+
+        <!-- Dynamic date (filled by JS) -->
+        <time id="currentDate" class="hidden md:block text-xs text-gray-400 font-medium"></time>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="menuBtn"
+          class="md:hidden p-2 rounded-md text-gray-600 hover:text-blue-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pb-4 pt-2 space-y-1" role="navigation" aria-label="Navegação mobile">
+      <a href="index.html"      class="block py-2 px-3 rounded-lg text-blue-700 bg-blue-50 font-semibold text-sm uppercase tracking-wide">Início</a>
+      <a href="tecnologia.html" class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Tecnologia</a>
+      <a href="esportes.html"   class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Esportes</a>
+      <a href="noticia.html"    class="block py-2 px-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-blue-700 font-semibold text-sm uppercase tracking-wide">Artigo</a>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       BREAKING NEWS TICKER
+  ════════════════════════════════ -->
+  <div class="bg-blue-700 text-white py-1.5 overflow-hidden" aria-label="Manchetes em tempo real">
+    <div class="flex items-center">
+      <span class="badge bg-yellow-400 text-blue-900 text-xs font-bold px-3 py-1 uppercase shrink-0 mx-4" aria-hidden="true">Urgente</span>
+      <div class="overflow-hidden flex-1" aria-hidden="true">
+        <div class="ticker-track text-sm font-medium">
+          <span class="mr-20">🤖 OpenAI lança GPT-5 com capacidades multimodais inéditas &nbsp;•&nbsp; 🏆 Copa do Mundo 2026: ingressos à venda em maio &nbsp;•&nbsp; 🚀 Google DeepMind anuncia IA com raciocínio científico avançado &nbsp;•&nbsp; ⚽ Vinicius Jr. é eleito melhor jogador do mundo pela FIFA &nbsp;•&nbsp; 🧬 IA diagnostica câncer com 98% de precisão em estudo inédito</span>
+          <span class="mr-20">🤖 OpenAI lança GPT-5 com capacidades multimodais inéditas &nbsp;•&nbsp; 🏆 Copa do Mundo 2026: ingressos à venda em maio &nbsp;•&nbsp; 🚀 Google DeepMind anuncia IA com raciocínio científico avançado &nbsp;•&nbsp; ⚽ Vinicius Jr. é eleito melhor jogador do mundo pela FIFA &nbsp;•&nbsp; 🧬 IA diagnostica câncer com 98% de precisão em estudo inédito</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       HERO — featured story
+  ════════════════════════════════ -->
+  <section class="relative h-[520px] md:h-[610px] overflow-hidden" aria-label="Notícia em destaque">
+    <img
+      src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1400&q=80"
+      alt="Representação visual de redes neurais e inteligência artificial generativa"
+      class="absolute inset-0 w-full h-full object-cover"
+      loading="eager"
+    />
+    <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+      <div class="max-w-xl">
+        <span class="badge bg-blue-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-5 inline-block">✦ Destaque</span>
+        <h1 class="text-3xl md:text-[2.7rem] font-black text-white leading-tight mb-4">
+          A Revolução da IA Generativa Está Transformando o Mundo
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg mb-7 line-clamp-3">
+          Modelos de linguagem, imagem e vídeo criados por inteligência artificial já estão redefinindo indústrias inteiras — da saúde ao entretenimento. Entenda o que está por vir.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="noticia.html" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-lg text-sm uppercase tracking-wide shadow-lg shadow-blue-900/30 transition-colors">
+            Leia a matéria
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="tecnologia.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-5 py-3 rounded-lg text-sm backdrop-blur-sm transition-colors">
+            Ver Tecnologia
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll down indicator -->
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/40 animate-bounce" aria-hidden="true">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       MAIN — news grid + sidebar
+  ════════════════════════════════ -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col lg:flex-row gap-10">
+
+      <!-- ── Primary column: news ── -->
+      <div class="flex-1 min-w-0">
+
+        <!-- Section heading: Tecnologia -->
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-gray-900 border-l-4 border-blue-600 pl-3">Tecnologia &amp; IA</h2>
+          <a href="tecnologia.html" class="text-blue-600 hover:text-blue-800 text-sm font-semibold" aria-label="Ver todas as notícias de Tecnologia">Ver tudo →</a>
+        </div>
+
+        <!-- Technology cards: 1 col → 2 col → 3 col -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+
+          <!-- Card 1 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&q=80" alt="Médico usando tablet com diagnóstico assistido por IA" class="w-full h-44 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-4">
+              <span class="badge bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">IA &amp; Saúde</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base line-clamp-2 leading-snug">
+                <a href="noticia.html" class="hover:text-blue-700">IA Detecta Alzheimer 10 Anos Antes dos Sintomas com Novo Modelo do MIT</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-1 line-clamp-2">Algoritmo treinado com exames de ressonância magnética identifica marcadores neurológicos precoces com 94% de precisão.</p>
+              <div class="flex items-center justify-between mt-3">
+                <time class="text-xs text-gray-400" datetime="2025-04-15">15 Abr 2025</time>
+                <span class="text-xs text-gray-400">5 min de leitura</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80" alt="Monitor exibindo código-fonte com sugestões de autocompletar por IA" class="w-full h-44 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-4">
+              <span class="badge bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Dev &amp; IA</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base line-clamp-2 leading-snug">
+                <a href="noticia.html" class="hover:text-blue-700">GitHub Copilot X: IA que Escreve, Revisa e Testa Código de Forma Autônoma</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-1 line-clamp-2">Nova versão reduz em 55% o tempo gasto em tarefas repetitivas de programação, segundo dados internos da Microsoft.</p>
+              <div class="flex items-center justify-between mt-3">
+                <time class="text-xs text-gray-400" datetime="2025-04-14">14 Abr 2025</time>
+                <span class="text-xs text-gray-400">6 min de leitura</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="noticia.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=80" alt="Braço robótico em linha de produção industrial automatizada" class="w-full h-44 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-4">
+              <span class="badge bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Automação</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base line-clamp-2 leading-snug">
+                <a href="noticia.html" class="hover:text-blue-700">FEM: 85 Milhões de Empregos Impactados pela IA até 2030</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-1 line-clamp-2">Relatório aponta os setores mais vulneráveis e indica que 97 milhões de novas funções emergirão em paralelo com a automação.</p>
+              <div class="flex items-center justify-between mt-3">
+                <time class="text-xs text-gray-400" datetime="2025-04-13">13 Abr 2025</time>
+                <span class="text-xs text-gray-400">7 min de leitura</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Embedded YouTube video: AI -->
+        <div class="bg-gray-900 rounded-2xl overflow-hidden mb-12">
+          <div class="p-6 md:p-8">
+            <span class="badge bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-4 inline-block">▶ Vídeo em Destaque</span>
+            <h2 class="text-xl md:text-2xl font-black text-white mb-1">O Futuro da Inteligência Artificial</h2>
+            <p class="text-gray-400 text-sm mb-5">Como a IA está mudando a sociedade — e o que os especialistas preveem para os próximos anos.</p>
+            <!-- Responsive 16:9 iframe -->
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/D2KIu_yDeJk"
+                title="O Futuro da Inteligência Artificial — Vídeo explicativo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section heading: Esportes -->
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-gray-900 border-l-4 border-green-500 pl-3">Copa do Mundo 2026</h2>
+          <a href="esportes.html" class="text-green-600 hover:text-green-800 text-sm font-semibold" aria-label="Ver todas as notícias de Esportes">Ver tudo →</a>
+        </div>
+
+        <!-- Sports cards: 1 col → 2 col → 3 col -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 4 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="esportes.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1564865878688-9a244444042a?w=600&q=80" alt="Estádio moderno lotado durante partida de futebol" class="w-full h-44 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-4">
+              <span class="badge bg-green-100 text-green-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Copa 2026</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base line-clamp-2 leading-snug">
+                <a href="esportes.html" class="hover:text-blue-700">EUA, México e Canadá: A Copa Mais Grandiosa da História do Futebol</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-1 line-clamp-2">Pela primeira vez, três países sediam o torneio. Com 48 seleções e 16 cidades-sede, 2026 promete quebrar todos os recordes.</p>
+              <div class="flex items-center justify-between mt-3">
+                <time class="text-xs text-gray-400" datetime="2025-04-12">12 Abr 2025</time>
+                <span class="text-xs text-gray-400">6 min de leitura</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="esportes.html" class="card-img-wrap block">
+              <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600&q=80" alt="Jogador de futebol celebrando gol durante partida noturna" class="w-full h-44 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-4">
+              <span class="badge bg-green-100 text-green-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">Jogadores</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base line-clamp-2 leading-snug">
+                <a href="esportes.html" class="hover:text-blue-700">Mbappé, Vinicius Jr. e Bellingham: A Nova Geração que Vai Dominar 2026</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-1 line-clamp-2">Especialistas apontam quais jogadores têm mais chances de se tornarem protagonistas do torneio norte-americano.</p>
+              <div class="flex items-center justify-between mt-3">
+                <time class="text-xs text-gray-400" datetime="2025-04-11">11 Abr 2025</time>
+                <span class="text-xs text-gray-400">5 min de leitura</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100">
+            <a href="esportes.html" class="card-img-wrap block">
+              <img src="https://amazonasatual.com.br/wp-content/uploads/2017/10/Torcida-em-jogo-da-Sele%C3%A7%C3%A3o-Brasileira.jpg" alt="torcedores brasileiros com bandeiras na arquibancada de um estádio" class="w-full h-44 object-cover" loading="lazy"/>
+            </a>
+            <div class="p-4">
+              <span class="badge bg-yellow-100 text-yellow-700 text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-sm">🇧🇷 Seleção</span>
+              <h3 class="mt-2 font-bold text-gray-900 text-base line-clamp-2 leading-snug">
+                <a href="esportes.html" class="hover:text-blue-700">Brasil Faz 24 Anos Sem o Hexa: 2026 Será o Ano da Redenção?</a>
+              </h3>
+              <p class="text-gray-500 text-sm mt-1 line-clamp-2">Com elenco renovado e novo técnico, a Seleção Canarinho mira quebrar um dos maiores jejuns da história do futebol nacional.</p>
+              <div class="flex items-center justify-between mt-3">
+                <time class="text-xs text-gray-400" datetime="2025-04-10">10 Abr 2025</time>
+                <span class="text-xs text-gray-400">8 min de leitura</span>
+              </div>
+            </div>
+          </article>
+        </div><!-- /sports grid -->
+      </div><!-- /primary column -->
+
+      <!-- ── Sidebar ── -->
+      <aside class="w-full lg:w-72 shrink-0 space-y-7" aria-label="Destaques e categorias">
+
+        <!-- Trending -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+          <h3 class="font-black text-gray-900 text-lg border-b border-gray-100 pb-3 mb-4">🔥 Mais Lidos</h3>
+          <ol class="space-y-4">
+            <li class="flex gap-3 items-start">
+              <span class="text-3xl font-black text-gray-200 leading-none select-none" aria-hidden="true">01</span>
+              <a href="noticia.html" class="text-sm font-semibold text-gray-700 hover:text-blue-700 leading-snug">ChatGPT supera 500 milhões de usuários ativos mensais em 2025</a>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="text-3xl font-black text-gray-200 leading-none select-none" aria-hidden="true">02</span>
+              <a href="esportes.html" class="text-sm font-semibold text-gray-700 hover:text-blue-700 leading-snug">Vinicius Jr. lidera convocação histórica da Seleção para pré-Copa</a>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="text-3xl font-black text-gray-200 leading-none select-none" aria-hidden="true">03</span>
+              <a href="tecnologia.html" class="text-sm font-semibold text-gray-700 hover:text-blue-700 leading-snug">Apple integra IA generativa ao iOS 19 com foco total em privacidade</a>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="text-3xl font-black text-gray-200 leading-none select-none" aria-hidden="true">04</span>
+              <a href="esportes.html" class="text-sm font-semibold text-gray-700 hover:text-blue-700 leading-snug">FIFA confirma sorteio da Copa 2026 para dezembro deste ano</a>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="text-3xl font-black text-gray-200 leading-none select-none" aria-hidden="true">05</span>
+              <a href="tecnologia.html" class="text-sm font-semibold text-gray-700 hover:text-blue-700 leading-snug">Robôs humanoides começam a operar em fábricas da Tesla e BMW</a>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Categories -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+          <h3 class="font-black text-gray-900 text-lg border-b border-gray-100 pb-3 mb-4">📁 Categorias</h3>
+          <nav aria-label="Categorias de notícias" class="space-y-1">
+            <a href="tecnologia.html" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-blue-50 group transition-colors">
+              <span class="text-sm font-semibold text-gray-700 group-hover:text-blue-700">🤖 Inteligência Artificial</span>
+              <span class="badge bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">24</span>
+            </a>
+            <a href="esportes.html" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-green-50 group transition-colors">
+              <span class="text-sm font-semibold text-gray-700 group-hover:text-green-700">⚽ Copa do Mundo 2026</span>
+              <span class="badge bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">18</span>
+            </a>
+            <a href="tecnologia.html" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-purple-50 group transition-colors">
+              <span class="text-sm font-semibold text-gray-700 group-hover:text-purple-700">💻 Desenvolvimento</span>
+              <span class="badge bg-purple-100 text-purple-700 text-xs font-bold px-2 py-0.5 rounded-full">15</span>
+            </a>
+            <a href="esportes.html" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-yellow-50 group transition-colors">
+              <span class="text-sm font-semibold text-gray-700 group-hover:text-yellow-700">🏆 Futebol Mundial</span>
+              <span class="badge bg-yellow-100 text-yellow-700 text-xs font-bold px-2 py-0.5 rounded-full">12</span>
+            </a>
+            <a href="tecnologia.html" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-red-50 group transition-colors">
+              <span class="text-sm font-semibold text-gray-700 group-hover:text-red-700">🧬 IA na Medicina</span>
+              <span class="badge bg-red-100 text-red-700 text-xs font-bold px-2 py-0.5 rounded-full">9</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="bg-blue-700 rounded-xl p-5 text-white">
+          <h3 class="font-black text-lg mb-1">📬 Newsletter</h3>
+          <p class="text-blue-200 text-sm mb-4">Receba as principais notícias de tech e esportes direto no seu e-mail, toda manhã.</p>
+          <label for="emailInput" class="sr-only">Seu e-mail</label>
+          <input id="emailInput" type="email" placeholder="seu@email.com" autocomplete="email"
+            class="w-full rounded-lg px-3 py-2 text-gray-800 text-sm mb-3 outline-none focus:ring-2 focus:ring-yellow-400"/>
+          <button type="button" onclick="handleNewsletter()"
+            class="w-full bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-bold text-sm py-2.5 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-200">
+            Assinar Grátis
+          </button>
+        </div>
+
+        <!-- Copa 2026 stats widget -->
+        <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl p-5 text-white">
+          <h3 class="font-black text-base mb-4 text-gray-100">📊 Copa 2026 em Números</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white/10 rounded-lg p-3 text-center">
+              <div class="text-2xl font-black text-yellow-400">48</div>
+              <div class="text-xs text-gray-400 mt-0.5">Seleções</div>
+            </div>
+            <div class="bg-white/10 rounded-lg p-3 text-center">
+              <div class="text-2xl font-black text-yellow-400">3</div>
+              <div class="text-xs text-gray-400 mt-0.5">Países-sede</div>
+            </div>
+            <div class="bg-white/10 rounded-lg p-3 text-center">
+              <div class="text-2xl font-black text-yellow-400">16</div>
+              <div class="text-xs text-gray-400 mt-0.5">Cidades</div>
+            </div>
+            <div class="bg-white/10 rounded-lg p-3 text-center">
+              <div class="text-2xl font-black text-yellow-400">104</div>
+              <div class="text-xs text-gray-400 mt-0.5">Jogos</div>
+            </div>
+          </div>
+          <a href="esportes.html" class="mt-4 block text-center text-xs text-green-400 hover:text-green-300 font-semibold transition-colors">Ver cobertura completa →</a>
+        </div>
+
+      </aside><!-- /sidebar -->
+    </div><!-- /flex layout -->
+  </main>
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer class="bg-gray-900 text-gray-300 mt-16" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+        <!-- Brand -->
+        <div class="sm:col-span-2">
+          <div class="logo text-2xl font-black text-white mb-3">NovaTech<span class="text-blue-400">News</span></div>
+          <p class="text-sm text-gray-400 max-w-sm leading-relaxed">O portal de notícias sobre tecnologia, inteligência artificial e esportes mais completo do Brasil. Informação rápida, confiável e aprofundada.</p>
+          <div class="flex gap-4 mt-4 text-sm">
+            <a href="#" class="text-gray-500 hover:text-white transition-colors">Twitter</a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors">Instagram</a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors">YouTube</a>
+          </div>
+        </div>
+        <!-- Sitemap -->
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wide mb-4">Seções</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html"      class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="tecnologia.html" class="hover:text-white transition-colors">Tecnologia &amp; IA</a></li>
+            <li><a href="esportes.html"   class="hover:text-white transition-colors">Copa 2026</a></li>
+            <li><a href="noticia.html"    class="hover:text-white transition-colors">Artigo Completo</a></li>
+          </ul>
+        </div>
+        <!-- Contact -->
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wide mb-4">Contato</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="mailto:redacao@novatechnews.com.br" class="hover:text-white transition-colors">📧 redacao@novatechnews.com.br</a></li>
+            <li>📍 São Paulo, SP — Brasil</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Copyright -->
+      <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
+        <p>© <span id="footerYear"></span> NovaTechNews. Todos os direitos reservados.</p>
+        <p>Desenvolvido com HTML5 + Tailwind CSS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+       • Dynamic date in header + footer year
+       • Mobile menu toggle with aria-expanded
+       • Newsletter email validation + feedback
+  ════════════════════════════════ -->
+  <script>
+    // ── Dynamic date ─────────────────────────────
+    (function () {
+      const now  = new Date();
+      const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+      const txt  = now.toLocaleDateString('pt-BR', opts);
+      const dateEl = document.getElementById('currentDate');
+      if (dateEl) { dateEl.textContent = txt.charAt(0).toUpperCase() + txt.slice(1); dateEl.dateTime = now.toISOString().slice(0,10); }
+      const yrEl = document.getElementById('footerYear');
+      if (yrEl) yrEl.textContent = now.getFullYear();
+    })();
+
+    // ── Mobile menu ───────────────────────────────
+    const menuBtn    = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // ── Newsletter validation ─────────────────────
+    function handleNewsletter() {
+      const input = document.getElementById('emailInput');
+      if (!input.value || !input.value.includes('@')) {
+        input.classList.add('ring-2','ring-red-400');
+        input.placeholder = 'Digite um e-mail válido';
+        setTimeout(() => { input.classList.remove('ring-2','ring-red-400'); input.placeholder = 'seu@email.com'; }, 2500);
+        return;
+      }
+      input.value = '';
+      input.placeholder = '✓ Inscrito com sucesso!';
+      setTimeout(() => { input.placeholder = 'seu@email.com'; }, 3000);
+    }
+  </script>
+</body>
+</html>
